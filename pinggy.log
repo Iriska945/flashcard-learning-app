@@ -1,0 +1,11 @@
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Warning: Permanently added '[a.pinggy.io]:443' (RSA) to the list of known hosts.
+Allocated port 8 for remote forward to localhost:3000
+You are not authenticated.
+Your tunnel will expire in 60 minutes. Upgrade to Pinggy Pro to get unrestricted tunnels. https://dashboard.pinggy.io
+http://mfeqb-62-122-107-245.run.pinggy-free.link
+http://uhcby-62-122-107-245.free.pinggy.net
+https://mfeqb-62-122-107-245.run.pinggy-free.link
+https://uhcby-62-122-107-245.free.pinggy.net
+Connection to a.pinggy.io closed by remote host.
+client_loop: send disconnect: Broken pipe
