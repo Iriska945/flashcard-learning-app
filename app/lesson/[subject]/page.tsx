@@ -21,17 +21,17 @@ export default function SubjectTopicsPage({ params }: { params: Promise<{ subjec
   };
 
   return (
-    <main className="min-h-screen bg-gray-50 flex flex-col items-center">
-      <header className="w-full max-w-2xl flex justify-between items-center p-4 bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
-        <Link href="/" className="text-blue-500 hover:text-blue-700 font-bold flex items-center gap-2 transition-colors">
-          <span className="text-xl">←</span> Карта
+    <main className="min-h-screen bg-slate-50/50 flex flex-col items-center pb-24">
+      <header className="w-full max-w-2xl flex justify-between items-center px-6 py-4 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm sticky top-0 z-10">
+        <Link href="/" className="text-indigo-600 hover:text-indigo-700 font-bold flex items-center gap-2 transition-colors text-sm">
+          <span className="text-lg">←</span> Карта
         </Link>
-        <h1 className="text-xl font-bold text-gray-800">{subjectNames[subject] || subject}</h1>
-        <div className="w-20" /> {/* Spacer */}
+        <h1 className="text-xl font-black text-slate-800">{subjectNames[subject] || subject}</h1>
+        <div className="w-16" /> {/* Spacer */}
       </header>
 
-      <div className="flex-1 w-full max-w-2xl p-6 py-8 flex flex-col gap-4">
-        <h2 className="text-2xl font-black text-gray-800 mb-4">Выберите тему</h2>
+      <div className="flex-1 w-full max-w-2xl p-8 space-y-6">
+        <h2 className="text-2xl font-black text-slate-800 mb-2">Выберите тему</h2>
         
         {subjectTopics.map((topic, index) => {
           // For now, all topics are unlocked.
@@ -42,20 +42,20 @@ export default function SubjectTopicsPage({ params }: { params: Promise<{ subjec
             <Link 
               key={topic.id} 
               href={!isUnlocked ? '#' : `/lesson/${subject}/${topic.id}`}
-              className={`w-full bg-white p-5 rounded-2xl border-2 flex items-center justify-between transition-all ${!isUnlocked ? 'border-gray-200 opacity-60 cursor-not-allowed' : 'border-blue-100 hover:border-blue-300 hover:shadow-md cursor-pointer group'}`}
+              className={`w-full bg-white p-6 rounded-3xl border flex items-center justify-between transition-all shadow-sm ${!isUnlocked ? 'border-slate-200/80 opacity-60 cursor-not-allowed' : 'border-slate-200/80 hover:border-indigo-400 hover:shadow-md cursor-pointer group'}`}
             >
-              <div className="flex items-center gap-4">
-                <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-inner ${!isUnlocked ? 'bg-gray-100 text-gray-400' : isCompleted ? 'bg-green-100 text-green-600' : 'bg-blue-100 text-blue-600 group-hover:bg-blue-500 group-hover:text-white transition-colors'}`}>
+              <div className="flex items-center gap-5">
+                <div className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-base shadow-sm ${!isUnlocked ? 'bg-slate-100 text-slate-400' : isCompleted ? 'bg-emerald-100 text-emerald-600 border border-emerald-200' : 'bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors border border-indigo-100'}`}>
                   {isCompleted ? '✓' : index + 1}
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-gray-800">{topic.title}</h3>
-                  <p className="text-gray-500 text-sm font-medium">{topic.description}</p>
+                  <h3 className="text-lg font-extrabold text-slate-800 group-hover:text-indigo-600 transition-colors">{topic.title}</h3>
+                  <p className="text-slate-500 text-sm font-medium mt-0.5">{topic.description}</p>
                 </div>
               </div>
               
-              <div className="text-gray-300">
-                {!isUnlocked ? '🔒' : <span className={`font-bold text-2xl inline-block transition-transform ${isCompleted ? 'text-green-400' : 'text-blue-400 group-hover:translate-x-1'}`}>→</span>}
+              <div className="text-slate-300">
+                {!isUnlocked ? '🔒' : <span className={`font-bold text-xl inline-block transition-transform ${isCompleted ? 'text-emerald-500' : 'text-indigo-500 group-hover:translate-x-1'}`}>→</span>}
               </div>
             </Link>
           );

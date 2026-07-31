@@ -16,48 +16,41 @@ export default function TopBar({ hearts, streak, progress = 0, backUrl = "/" }: 
   const { soundEnabled, toggleSound } = useAudio();
   
   return (
-    <div className="sticky top-0 z-50 w-full max-w-2xl mx-auto p-4 flex flex-col gap-4 backdrop-blur-xl bg-white/40 border-b border-white/20 shadow-[0_4px_30px_rgba(0,0,0,0.03)]">
-      <div className="flex items-center gap-4 w-full">
-        <Link href={backUrl} className="text-gray-400 hover:text-gray-600 transition-colors" title="Выйти в меню">
-          <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <header className="sticky top-0 z-50 w-full max-w-2xl mx-auto p-4">
+      <div className="flex items-center justify-between gap-4 px-6 py-3.5 bg-white/80 backdrop-blur-md border border-slate-200/80 shadow-sm rounded-2xl">
+        <Link href={backUrl} className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-all" title="Выйти в меню">
+          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
           </svg>
         </Link>
         
-        <div className="flex-1 h-4 bg-gray-200/80 rounded-full overflow-hidden shadow-inner relative">
+        <div className="flex-1 max-w-xs h-3 bg-slate-100 rounded-full overflow-hidden relative border border-slate-200/50">
           <motion.div 
-            className="absolute top-0 left-0 h-full bg-emerald-400 rounded-full shadow-[inset_0_-2px_4px_rgba(0,0,0,0.15)]"
+            className="absolute top-0 left-0 h-full bg-emerald-500 rounded-full"
             initial={{ width: 0 }}
             animate={{ width: `${progress}%` }}
-            transition={{ type: "spring", bounce: 0.25, duration: 0.8 }}
-          >
-            {/* Glossy shine effect on progress bar */}
-            <div className="absolute inset-0 bg-gradient-to-b from-white/30 to-transparent"></div>
-          </motion.div>
+            transition={{ type: "spring", bounce: 0.2, duration: 0.8 }}
+          />
         </div>
-      </div>
 
-      <div className="flex justify-between items-center bg-white/70 backdrop-blur-md shadow-sm p-3 rounded-2xl border border-white/50">
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-3 text-sm font-extrabold">
           <motion.div 
-            className="flex items-center gap-2"
+            className="flex items-center gap-1.5 text-amber-500 bg-amber-50 px-3 py-1 rounded-xl border border-amber-200/60"
             animate={{ scale: streak > 0 ? [1, 1.1, 1] : 1 }}
             transition={{ repeat: streak > 0 ? Infinity : 0, duration: 2, ease: "easeInOut" }}
           >
-            <span className="text-2xl drop-shadow-sm">🔥</span>
-            <span className="font-extrabold text-orange-500 text-lg">{streak}</span>
+            <span>🔥</span>
+            <span>{streak}</span>
           </motion.div>
-          <div className="flex items-center gap-2">
-            <span className="text-2xl drop-shadow-sm">❤️</span>
-            <span className="font-extrabold text-rose-500 text-lg">{hearts}</span>
+
+          <div className="flex items-center gap-1.5 text-rose-500 bg-rose-50 px-3 py-1 rounded-xl border border-rose-200/60">
+            <span>❤️</span>
+            <span>{hearts}</span>
           </div>
-        </div>
-        
-        <div className="flex items-center gap-3">
 
           <button 
             onClick={toggleSound} 
-            className={`p-2 rounded-xl transition-colors ${soundEnabled ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-400'}`}
+            className={`p-2 rounded-xl transition-colors ${soundEnabled ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-400'}`}
             title="Звуковые эффекты"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,6 +63,6 @@ export default function TopBar({ hearts, streak, progress = 0, backUrl = "/" }: 
           </button>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

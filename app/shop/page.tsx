@@ -55,40 +55,40 @@ export default function ShopPage() {
   };
 
   return (
-    <main className="min-h-screen bg-transparent p-6 pb-24">
+    <main className="min-h-screen bg-slate-50/50 p-6 pb-24">
       <div className="max-w-4xl mx-auto">
         <div className="flex items-center justify-between mb-8">
-          <Link href="/profile" className="btn bg-white text-slate-700 border-none shadow-sm hover:bg-slate-50">
+          <Link href="/profile" className="bg-white text-slate-700 border border-slate-200/80 shadow-sm hover:bg-slate-50 px-5 py-2.5 rounded-2xl font-bold transition-all text-sm">
             ← В профиль
           </Link>
-          <div className="bg-amber-100 text-amber-700 px-4 py-2 rounded-2xl font-bold flex items-center gap-2 shadow-sm">
+          <div className="bg-amber-50 text-amber-600 border border-amber-200/80 px-4 py-2 rounded-2xl font-extrabold flex items-center gap-2 shadow-sm text-sm">
             <span>🪙</span>
             <span>{profile.coins} Монет</span>
           </div>
         </div>
 
         <div className="text-center mb-10">
-          <h1 className="text-4xl font-black text-slate-800 mb-2">Зоомагазин 🐾</h1>
-          <p className="text-slate-600">Потратьте монеты на компаньона, который будет помогать вам учиться!</p>
+          <h1 className="text-3xl md:text-4xl font-black text-slate-800 mb-2">Зоомагазин 🐾</h1>
+          <p className="text-slate-500 font-medium">Потратьте монеты на компаньона, который будет помогать вам учиться!</p>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
           {/* Кнопка убрать питомца */}
           <motion.div 
-            whileHover={{ y: -5 }}
-            className="glass rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-sm border border-white/50"
+            whileHover={{ y: -4 }}
+            className="bg-white rounded-3xl p-6 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-md border border-slate-100 transition-all"
           >
-            <div className="w-24 h-24 rounded-full bg-slate-100 flex items-center justify-center text-4xl mb-4 shadow-inner">
+            <div className="w-20 h-20 rounded-full bg-slate-100 flex items-center justify-center text-3xl mb-4 shadow-inner">
               ❌
             </div>
-            <h3 className="font-bold text-slate-800 mb-4">Без питомца</h3>
+            <h3 className="font-bold text-slate-800 mb-4 text-sm md:text-base">Без питомца</h3>
             <button
               onClick={() => handleEquip(null)}
               disabled={profile.currentPet === null || loadingId === "none"}
-              className={`w-full py-2 rounded-xl font-bold transition-all ${
+              className={`w-full py-2.5 rounded-xl font-extrabold text-sm transition-all ${
                 profile.currentPet === null
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-slate-200 text-slate-700 hover:bg-slate-300"
+                  ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200/80"
               }`}
             >
               {profile.currentPet === null ? "Выбрано" : "Убрать"}
@@ -104,30 +104,30 @@ export default function ShopPage() {
             return (
               <motion.div
                 key={pet.id}
-                whileHover={{ y: -5 }}
-                className={`glass rounded-3xl p-6 flex flex-col items-center text-center shadow-sm border transition-all ${
-                  isEquipped ? "border-emerald-400 ring-2 ring-emerald-200" : "border-white/50"
+                whileHover={{ y: -4 }}
+                className={`bg-white rounded-3xl p-6 flex flex-col items-center text-center shadow-sm hover:shadow-md border transition-all ${
+                  isEquipped ? "border-emerald-500/80 ring-2 ring-emerald-100" : "border-slate-100"
                 }`}
               >
-                <div className="relative w-24 h-24 mb-4 flex items-center justify-center bg-slate-100 rounded-full shadow-inner text-6xl">
+                <div className="relative w-20 h-20 mb-4 flex items-center justify-center bg-slate-50/80 rounded-full shadow-inner text-5xl">
                   {pet.emoji}
                   {!isOwned && (
-                    <div className="absolute -top-1 -right-1 bg-white px-2 py-1 rounded-lg text-sm font-bold shadow-sm border border-slate-100 flex items-center gap-1 z-10">
+                    <div className="absolute -top-1 -right-1 bg-white px-2 py-1 rounded-lg text-xs font-bold shadow-sm border border-slate-200/80 flex items-center gap-1 z-10 text-slate-700">
                       🪙 {pet.price}
                     </div>
                   )}
                 </div>
 
-                <h3 className="font-bold text-slate-800 mb-4">{pet.name}</h3>
+                <h3 className="font-bold text-slate-800 mb-4 text-sm md:text-base">{pet.name}</h3>
 
                 {isOwned ? (
                   <button
                     onClick={() => handleEquip(pet.id)}
                     disabled={isEquipped || isLoading}
-                    className={`w-full py-2 rounded-xl font-bold transition-all ${
+                    className={`w-full py-2.5 rounded-xl font-extrabold text-sm transition-all ${
                       isEquipped
-                        ? "bg-emerald-100 text-emerald-700"
-                        : "bg-indigo-100 text-indigo-700 hover:bg-indigo-200 active:scale-95"
+                        ? "bg-emerald-50 text-emerald-700 border border-emerald-200/80"
+                        : "bg-indigo-50 text-indigo-600 hover:bg-indigo-100 border border-indigo-100 active:scale-[0.98]"
                     }`}
                   >
                     {isEquipped ? "Выбран" : "Выбрать"}
@@ -136,9 +136,9 @@ export default function ShopPage() {
                   <button
                     onClick={() => handleBuy(pet.id, pet.price)}
                     disabled={!canAfford || isLoading}
-                    className={`w-full py-2 rounded-xl font-bold transition-all ${
+                    className={`w-full py-2.5 rounded-xl font-extrabold text-sm transition-all ${
                       canAfford
-                        ? "bg-amber-400 text-amber-900 hover:bg-amber-500 active:scale-95 shadow-sm"
+                        ? "bg-amber-500 hover:bg-amber-400 text-white shadow-sm active:scale-[0.98]"
                         : "bg-slate-100 text-slate-400 cursor-not-allowed"
                     }`}
                   >

@@ -41,23 +41,23 @@ export default function LeaderboardPage() {
   };
 
   return (
-    <main className="min-h-screen flex flex-col">
-      <header className="w-full max-w-2xl mx-auto flex justify-center items-center p-4 bg-white border-b border-gray-200 shadow-sm sticky top-0 z-10">
-        <h1 className="text-xl font-black text-gray-800">Рейтинг</h1>
+    <main className="min-h-screen bg-slate-50/50 flex flex-col pb-24">
+      <header className="w-full max-w-2xl mx-auto flex justify-center items-center px-6 py-4 bg-white/80 backdrop-blur-md border-b border-slate-200/80 shadow-sm sticky top-0 z-10">
+        <h1 className="text-xl font-black text-slate-800">Рейтинг</h1>
       </header>
 
       <div className="flex-1 w-full max-w-2xl mx-auto p-6 flex flex-col gap-6 py-8">
         
         {/* League Selector */}
-        <div className="flex justify-center gap-2">
+        <div className="flex justify-center p-1.5 bg-slate-200/60 rounded-2xl gap-1.5 max-w-md mx-auto w-full">
           {LEAGUES.map((l) => (
             <button
               key={l}
               onClick={() => setActiveLeague(l)}
-              className={`px-4 py-2 rounded-xl font-bold transition-all border-2 ${
+              className={`flex-1 py-2.5 px-4 rounded-xl font-extrabold text-sm transition-all ${
                 activeLeague === l
-                  ? getLeagueColor(l) + " shadow-sm"
-                  : "bg-white text-gray-400 border-gray-100 hover:bg-gray-50"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-500 hover:text-slate-800"
               }`}
             >
               {l} лига
@@ -66,36 +66,36 @@ export default function LeaderboardPage() {
         </div>
 
         {/* Leaderboard List */}
-        <div className="bg-white rounded-3xl shadow-sm border border-gray-100 p-2 min-h-[400px]">
+        <div className="bg-white rounded-3xl shadow-sm border border-slate-100 p-6 space-y-3 min-h-[400px]">
           {isLoading ? (
-            <div className="flex justify-center items-center h-48 text-gray-400 font-bold animate-pulse">Загрузка рейтинга...</div>
+            <div className="flex justify-center items-center h-48 text-slate-400 font-bold animate-pulse">Загрузка рейтинга...</div>
           ) : users.length === 0 ? (
-            <div className="flex justify-center items-center h-48 text-gray-400 font-bold">Пока никого нет в этой лиге. Будь первым!</div>
+            <div className="flex justify-center items-center h-48 text-slate-400 font-bold">Пока никого нет в этой лиге. Будь первым!</div>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col space-y-3">
               {users.map((u, i) => {
                 const isMe = user?.uid === u.uid;
                 return (
                   <div 
                     key={u.uid} 
-                    className={`flex items-center gap-4 p-4 rounded-2xl transition-colors ${
-                      isMe ? "bg-blue-50 border border-blue-100" : "hover:bg-gray-50 border border-transparent"
+                    className={`flex items-center gap-4 p-4 rounded-2xl transition-all ${
+                      isMe ? "bg-indigo-50/80 border border-indigo-100 shadow-sm" : "bg-slate-50/60 hover:bg-slate-100/80 border border-slate-200/50"
                     }`}
                   >
-                    <div className={`w-8 font-black text-center ${i < 3 ? "text-2xl" : "text-lg text-gray-400"}`}>
+                    <div className={`w-8 font-black text-center ${i < 3 ? "text-2xl" : "text-base text-slate-400"}`}>
                       {getMedal(i)}
                     </div>
                     
-                    <img src={u.currentAvatar} alt="avatar" className="w-12 h-12 rounded-full border-2 border-gray-200 bg-white object-cover" />
+                    <img src={u.currentAvatar} alt="avatar" className="w-11 h-11 rounded-full border-2 border-white shadow-sm object-cover bg-slate-100" />
                     
                     <div className="flex-1">
-                      <div className="font-bold text-gray-800">{u.displayName || "Ученик"} {isMe && <span className="text-blue-500 text-xs ml-1">(Вы)</span>}</div>
-                      <div className="text-xs text-gray-500 font-medium">Стрик: {u.streakCount || 0} 🔥</div>
+                      <div className="font-bold text-slate-800">{u.displayName || "Ученик"} {isMe && <span className="text-indigo-600 text-xs ml-1 font-semibold">(Вы)</span>}</div>
+                      <div className="text-xs text-slate-500 font-medium">Стрик: {u.streakCount || 0} 🔥</div>
                     </div>
                     
                     <div className="text-right">
-                      <div className="font-black text-blue-500">{u.weeklyXP || 0} XP</div>
-                      <div className="text-xs text-gray-400 font-medium">за неделю</div>
+                      <div className="font-black text-indigo-600">{u.weeklyXP || 0} XP</div>
+                      <div className="text-xs text-slate-400 font-medium">за неделю</div>
                     </div>
                   </div>
                 );

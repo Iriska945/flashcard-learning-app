@@ -36,7 +36,7 @@ export default function Flashcard({ card, onAnswer, isLoading }: Props) {
       whileHover={{ y: -5 }}
       className="w-full max-w-md mx-auto mb-8 relative group perspective-1000"
     >
-      <div className="flex flex-col justify-center items-center rounded-3xl bg-white shadow-[0_10px_40px_rgba(0,0,0,0.08)] p-8 w-full border border-gray-100 transition-shadow duration-300 group-hover:shadow-[0_20px_60px_rgba(0,0,0,0.12)]">
+      <div className="flex flex-col justify-center items-center rounded-3xl bg-white shadow-md p-8 w-full border border-slate-100 transition-shadow duration-300 hover:shadow-lg">
         <h2 className="text-xl md:text-2xl font-extrabold mb-8 text-center text-slate-800 leading-snug">{card.question}</h2>
         
         <div className="w-full flex flex-col gap-4">
@@ -44,7 +44,7 @@ export default function Flashcard({ card, onAnswer, isLoading }: Props) {
             <button 
               key={index}
               onClick={() => handleOptionClick(option)}
-              className="w-full p-4 text-left rounded-2xl font-bold text-slate-700 bg-white border-2 border-slate-100 shadow-[0_4px_0_rgba(226,232,240,1)] hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 active:translate-y-1 active:shadow-[0_0px_0_rgba(226,232,240,1)] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full p-4 text-left rounded-2xl font-bold text-slate-800 bg-slate-50/70 hover:bg-indigo-50/80 hover:text-indigo-700 border border-slate-200/80 hover:border-indigo-300 shadow-sm active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               disabled={isLoading}
             >
               {option}
@@ -52,24 +52,40 @@ export default function Flashcard({ card, onAnswer, isLoading }: Props) {
           ))}
           
            {!card.options && (
-             <div className="relative">
-               <input 
-                 type="text" 
-                 onKeyDown={(e) => {
-                   if (e.key === 'Enter' && !isLoading) {
-                     const val = e.currentTarget.value;
-                     if (val.trim() === '') return;
-                     e.currentTarget.value = ''; // clear immediately to prevent double enter bug
+             <div className="flex flex-col gap-4 w-full">
+               <div className="relative">
+                 <input 
+                   type="text" 
+                   onKeyDown={(e) => {
+                     if (e.key === 'Enter' && !isLoading) {
+                       const val = e.currentTarget.value;
+                       if (val.trim() === '') return;
+                       e.currentTarget.value = ''; // clear immediately to prevent double enter bug
+                       handleOptionClick(val);
+                     }
+                   }}
+                   className="w-full p-4 pl-5 border border-slate-200/80 rounded-2xl font-bold text-slate-800 bg-slate-50/70 shadow-sm focus:outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 disabled:opacity-50 disabled:bg-slate-50 transition-all"
+                   placeholder="Напишите ответ..."
+                   disabled={isLoading}
+                   autoComplete="off"
+                   id={`input-${card.id}`}
+                 />
+                 <div className="absolute right-4 top-1/2 -translate-y-1/2 opacity-50 text-xl">✍️</div>
+               </div>
+               <button
+                 onClick={() => {
+                   const inputEl = document.getElementById(`input-${card.id}`) as HTMLInputElement;
+                   if (inputEl && inputEl.value.trim() && !isLoading) {
+                     const val = inputEl.value;
+                     inputEl.value = '';
                      handleOptionClick(val);
                    }
                  }}
-                 className="w-full p-4 pl-5 border-2 border-slate-200 rounded-2xl font-bold text-slate-700 shadow-[inset_0_2px_4px_rgba(0,0,0,0.05)] focus:outline-none focus:border-indigo-400 focus:ring-4 focus:ring-indigo-100 disabled:opacity-50 disabled:bg-slate-50 transition-all"
-                 placeholder="Напишите ответ и нажмите Enter..."
                  disabled={isLoading}
-                 autoComplete="off"
-                 id={`input-${card.id}`}
-               />
-               <div className="absolute right-3 top-1/2 -translate-y-1/2 opacity-50 text-xl">✍️</div>
+                 className="w-full p-4 rounded-2xl font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md transition-all active:scale-[0.99] disabled:opacity-50"
+               >
+                 Отправить ответ
+               </button>
              </div>
           )}
         </div>

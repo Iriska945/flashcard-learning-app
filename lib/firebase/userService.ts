@@ -269,3 +269,53 @@ export async function checkAndUnlockAchievements(uid: string): Promise<string[]>
   return [];
 }
 
+const memoryPointsStore = new Map<string, number>();
+
+export function getInMemoryLoyaltyPoints(phone: string): number {
+  const normalizedPhone = phone.replace(/\D/g, "");
+  return memoryPointsStore.get(normalizedPhone) || 0;
+}
+
+export function resetMemoryPointsStore(): void {
+  memoryPointsStore.clear();
+}
+
+export async function updateUserLoyaltyPoints(
+  phone: string,
+  points: number,
+  action: "add_points" | "set_points" = "add_points"
+): Promise<number> {
+  const normalizedPhone = phone.replace(/\D/g, "");
+  const currentInMemory = memoryPointsStore.get(normalizedPhone) || 0;
+  const targetPoints = action === "set_points" ? points : currentInMemory + points;
+  memoryPointsStore.set(normalizedPhone, targetPoints);
+
+  try {
+    const userRef = doc(db, "users", normalizedPhone);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      const data = snap.data();
+      const currentPoints =
+        typeof data.coins === "number"
+          ? data.coins
+          : typeof data.points === "number"
+          ? data.points
+          : 0;
+      const newPoints = action === "set_points" ? points : currentPoints + points;
+      await updateDoc(userRef, { coins: newPoints, points: newPoints });
+      memoryPointsStore.set(normalizedPhone, newPoints);
+      return newPoints;
+    } else {
+      await setDoc(
+        userRef,
+        { phone: normalizedPhone, coins: targetPoints, points: targetPoints },
+        { merge: true }
+      );
+      return targetPoints;
+    }
+  } catch (_e) {
+    return targetPoints;
+  }
+}
+
+
